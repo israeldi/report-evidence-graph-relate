@@ -9,7 +9,7 @@ A report can be numerically plausible yet wrong: a required cohort is missing, u
 ## How and why it uses Relate
 
 - **Mode:** single-file embedded Relate database at `docs/evidence.rl`.
-- **Graph:** Claim nodes link to Source nodes with `USES` relationships explicitly marking required or excluded evidence. Multiple claims share the same source nodes rather than duplicate their values.
+- **Graph:** Report nodes connect to Claim nodes via `CONTAINS`; Claim nodes link to Source nodes with `USES` relationships explicitly marking required or excluded evidence. Multiple claims share the same source nodes rather than duplicate their values.
 - **Why a graph:** walking a claim's relationships makes missing sources and scope boundaries inspectable. A single source can support multiple conclusions without silently making unrelated evidence eligible.
 - **Readback:** the inspector opens the persistent store read-only and runs parameterized writes only during initial creation. The actual Cypher traversal returns source values, roles, units, clocks and SHA-256 source fingerprints. A deterministic Decimal check classifies compatible required values against explicit thresholds. An absent measurement is unknown, not zero. Excluded evidence is shown but not used in the decision.
 - **Boundary:** this is a human-directed report inspector, not an autonomous agent or model. No keys, API calls, network service, or paid services are needed at runtime; no inferred provenance or automated repair.
@@ -23,6 +23,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python evidence_graph.py inspect
+python evidence_graph.py impact --source paid-1
 python evidence_graph.py render --out /tmp/evidence-demo.html
 python -m unittest -v
 ```
@@ -46,7 +47,7 @@ The build refuses to overwrite an existing store. Tests use only temporary datab
 | Both required cohorts | UNKNOWN |
 | Historical warm-start | NOT_BELOW |
 
-The exact identifier `9007199254740993` is stored as text to prevent JSON/JavaScript rounding. The synthetic source input is `fixtures/demo.json`. The repository contains the persistent `docs/evidence.rl` database and the browser inspector. A fingerprint identifies the input bytes of the canonicalized source object; it does not establish real-world truth.
+The exact identifier `9007199254740993` is stored as text; an additional native Relate integer node is read back by Python as an exact integer and serialized as a string at the browser boundary. The reverse traversal `Report → Claim → Source` identifies affected reports by role, including explicitly excluded paths. The synthetic source input is `fixtures/demo.json`. The repository contains the persistent `docs/evidence.rl` database and the browser inspector. A fingerprint identifies the input bytes of the canonicalized source object; it does not establish real-world truth.
 
 ## Originality and AI disclosure
 

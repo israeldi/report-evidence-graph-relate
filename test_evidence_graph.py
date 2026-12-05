@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from evidence_graph import build, inspect, status, render, FIXTURE
+from evidence_graph import build, inspect, status, render, impact, FIXTURE
 import json
 
 class EvidenceTest(unittest.TestCase):
@@ -34,6 +34,17 @@ class EvidenceTest(unittest.TestCase):
         d=json.loads(FIXTURE.read_text());d["claims"][0]["required"].append("not-present")
         f=self.root/"bad.json"; f.write_text(json.dumps(d))
         with self.assertRaises(ValueError): build(self.root/"bad.rl",f)
+    def test_native_integer_readback(self):
+        self.assertEqual(inspect(self.db)["native_integer_text"],"9007199254740993")
+    def test_reverse_impact(self):
+        paths=impact(self.db,"paid-1")["paths"]
+        self.assertEqual({(p["report"],p["claim"],p["role"]) for p in paths},{
+            ("quality-history","paid","required"),("release-readiness","all","required"),
+            ("release-readiness","paid","required")})
+        old=impact(self.db,"old-1")["paths"]
+        self.assertIn(("release-readiness","all","excluded"),{(p["report"],p["claim"],p["role"]) for p in old})
+        self.assertEqual(impact(self.db,"not-a-source")["state"],"UNKNOWN_SOURCE")
+        self.assertEqual(impact(self.db,"exact-1")["paths"],[])
     def test_html(self):
         p=self.root/"index.html";render(inspect(self.db),p)
         t=p.read_text()
