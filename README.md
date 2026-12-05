@@ -52,3 +52,7 @@ The exact identifier `9007199254740993` is stored as text; an additional native 
 ## Originality and AI disclosure
 
 New standalone project started December 4, 2026, inside the hackathon period. Implementation, documentation, and synthetic fixture authored with significant OpenAI ChatGPT coding assistance for Israel Diego Guerra. No existing proprietary project code, private records, or third-party images were copied. Relate is the sole runtime dependency; see its upstream license at https://github.com/relatedb/relate. Upstream components retain their own licenses. Public repository access does not grant additional licensing rights.
+
+## Demo walkthrough
+
+[76-second visual walkthrough](https://israeldi.github.io/report-evidence-graph-relate/demo-walkthrough.mp4), based on the executed Relate query results. No third-party audio or media.
