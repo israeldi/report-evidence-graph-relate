@@ -16,26 +16,31 @@ A report can be numerically plausible yet wrong: a required cohort is missing, u
 - **Readback:** the inspector opens the persistent store read-only and runs parameterized writes only during initial creation. The actual Cypher traversal returns source values, roles, units, clocks and SHA-256 source fingerprints. A deterministic Decimal check classifies compatible required values against explicit thresholds. An absent measurement is unknown, not zero. Excluded evidence is shown but not used in the decision.
 - **Boundary:** this is a human-directed report inspector, not an autonomous agent or model. No keys, API calls, network service, or paid services are needed at runtime; no inferred provenance or automated repair.
 
-## Setup and run
+## Run the example locally
 
-Python 3.9+ with a supported Relate wheel. Install the pinned official Python driver in a virtual environment:
+Open `docs/index.html` from a checkout for the pre-rendered browser inspector. It contains the results of the same Relate queries and runs without a server.
+
+To rerun the queries, use Python 3.9+ and [the pinned `relate-db` wheel from PyPI](https://pypi.org/project/relate-db/1.5.0/). The package is `relate-db` and its Python import is `relate`. Version 1.5.0 has wheels for Intel and Apple silicon Macs, glibc Linux on x86-64 and ARM64, and Windows x86-64.
 
 ```sh
+git clone https://github.com/israeldi/report-evidence-graph-relate.git
+cd report-evidence-graph-relate
 python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python evidence_graph.py inspect
-python evidence_graph.py impact --source paid-1
-python evidence_graph.py render --out /tmp/evidence-demo.html
-python -m unittest -v
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+.venv/bin/python evidence_graph.py inspect
+.venv/bin/python evidence_graph.py impact --source paid-1
+.venv/bin/python evidence_graph.py render --out evidence-demo.html
+.venv/bin/python -m unittest -v
 ```
 
-Open `/tmp/evidence-demo.html` in a browser. The included `docs/index.html` is a pre-rendered interactive source inspector populated by the same real Relate query. No server needed. To rebuild from the synthetic input into a new database:
+On Windows, use `py -3 -m venv .venv` to create the virtual environment and `.\.venv\Scripts\python.exe` in place of `.venv/bin/python` for the remaining commands. Open `evidence-demo.html` in a browser.
+
+To build a fresh database from the fictional fixture, run:
 
 ```sh
-python evidence_graph.py build --db /tmp/evidence-new.rl
-python evidence_graph.py inspect --db /tmp/evidence-new.rl
-python evidence_graph.py render --db /tmp/evidence-new.rl --out /tmp/evidence-new.html
+.venv/bin/python evidence_graph.py build --db evidence-new.rl
+.venv/bin/python evidence_graph.py inspect --db evidence-new.rl
+.venv/bin/python evidence_graph.py render --db evidence-new.rl --out evidence-new.html
 ```
 
 The build refuses to overwrite an existing store. Tests use only temporary databases.
