@@ -57,4 +57,4 @@ New standalone project started December 4, 2026, inside the hackathon period. Im
 
 ## Demo walkthrough
 
-[76-second visual walkthrough](https://israeldi.github.io/report-evidence-graph-relate/demo-walkthrough.mp4), based on the executed Relate query results. No third-party audio or media.
+[76-second visual walkthrough with transcript](https://israeldi.github.io/products/report-evidence-graph-demo/) ([direct MP4](https://israeldi.github.io/report-evidence-graph-relate/demo-walkthrough.mp4)), based on the executed Relate query results. No third-party audio or media.
