@@ -152,6 +152,9 @@ def render(result, path):
 <script type="application/ld+json">{json.dumps(entity)}</script>
 '''
         public_links = (
+            '<p><a href="evidence.rl" download="evidence.rl">Download the sample Relate database</a> · '
+            f'<a href="{REPOSITORY_URL}/blob/main/fixtures/demo.json">Browse the fictional JSON fixture</a> · '
+            f'<a href="{REPOSITORY_URL}#run-the-example-locally">Reproduce the demo locally</a>.</p>'
             f'<p><a href="{REPOSITORY_URL}">Inspect the Python source and synthetic fixture</a>'
             ' or <a href="https://israeldi.github.io/products/report-evidence-graph-demo/">watch the 76-second walkthrough with its transcript</a> (<a href="demo-walkthrough.mp4">direct MP4</a>).</p>'
         )
