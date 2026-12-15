@@ -12,6 +12,7 @@ FIXTURE = ROOT / "fixtures/demo.json"
 PUBLIC_HTML = ROOT / "docs/index.html"
 PUBLIC_URL = "https://israeldi.github.io/report-evidence-graph-relate/"
 REPOSITORY_URL = "https://github.com/israeldi/report-evidence-graph-relate"
+INSPECTOR_FEED_URL = f"{REPOSITORY_URL}/commits/main/docs/index.html.atom"
 QUERY = """MATCH (c:Claim)-[r:USES]->(s:Source)
 RETURN c.id AS claim, c.label AS claim_label, c.threshold AS threshold,
 c.unit AS expected_unit, c.clock AS expected_clock, r.role AS role,
@@ -136,6 +137,7 @@ def render(result, path):
         metadata = f'''
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{PUBLIC_URL}">
+<link rel="alternate" type="application/atom+xml" title="Report Evidence Graph inspector updates" href="{INSPECTOR_FEED_URL}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -157,6 +159,7 @@ def render(result, path):
             f'<a href="{REPOSITORY_URL}#run-the-example-locally">Reproduce the demo locally</a>.</p>'
             f'<p><a href="{REPOSITORY_URL}">Inspect the Python source and synthetic fixture</a>'
             ' or <a href="https://israeldi.github.io/products/report-evidence-graph-demo/">watch the 76-second walkthrough with its transcript</a> (<a href="demo-walkthrough.mp4">direct MP4</a>).</p>'
+            f'<p><a href="{INSPECTOR_FEED_URL}">Follow changes to the browser inspector (Atom)</a>.</p>'
         )
     page=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">{metadata}<title>{esc(title)}</title><style>
     *{{box-sizing:border-box}}body{{font:16px system-ui;color:#202a3a;background:#f2f5f8;margin:0}}main{{max-width:960px;margin:auto;padding:32px 20px}}h1{{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.05em;margin:.2em 0}}.eyebrow{{color:#126e64;font-weight:700;letter-spacing:.12em;text-transform:uppercase}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}}details{{border:1px solid #c6d3db;border-radius:14px;background:white;padding:16px}}summary{{cursor:pointer;font-weight:700;line-height:1.6}}summary:focus-visible{{outline:3px solid #126e64}}ul{{list-style:none;padding-left:18px;border-left:2px solid #c6d3db}}li{{margin:14px 0;padding:12px;background:#f4f7fa;border-radius:8px}}small{{color:#48596c}}.badge{{font-size:.75rem;padding:.25em .5em;border-radius:4px;background:#e4eaf0;color:#24334a}}.BELOW{{background:#c5f4dd;color:#075438}}.UNKNOWN,.MISSING,.INCOMPATIBLE,.INVALID{{background:#ffe7a3;color:#654600}}.NOT_BELOW{{background:#ffd6d8;color:#921b27}}code{{font-family:monospace;overflow-wrap:anywhere}}footer{{margin-top:28px;font-size:.9rem;color:#48596c}}</style><main>

@@ -4,6 +4,8 @@ Trace a report claim back to its exact evidence before trusting the conclusion.
 
 [Open the interactive Report Evidence Graph](https://israeldi.github.io/report-evidence-graph-relate/) to explore the fictional report and its source records in your browser.
 
+[Follow changes to the browser inspector (Atom)](https://github.com/israeldi/report-evidence-graph-relate/commits/main/docs/index.html.atom). Your feed reader can subscribe to updates to the example page.
+
 ## Use case
 
 A report can be numerically plausible yet wrong: a required cohort is missing, unrelated measurements are pooled, an identifier loses precision, or a threshold is applied to the wrong measurement clock. This new standalone demonstration uses a fictional rendering-service report. It never reads personal, customer, clinical or existing application data.
